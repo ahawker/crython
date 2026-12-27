@@ -122,9 +122,9 @@ Stop the global job scheduler:
 ### Keywords
 | Entry | Description | Equivalent To |
 | --- | --- | --- |
-| @yearly/@annually | Run once a year at midnight in the morning of January 1 | 0 0 0 0 1 1 * |
-| @monthly | Run once a month at midnight in the morning of the first of the month | 0 0 0 0 1 * * |
-| @weekly | Run once a week at midnight in the morning of Sunday | 0 0 0 0 * 0 * |
+| @yearly/@annually | Run once a year at midnight in the morning of January 1 | 0 0 0 1 1 * * |
+| @monthly | Run once a month at midnight in the morning of the first of the month | 0 0 0 1 * * * |
+| @weekly | Run once a week at midnight in the morning of Sunday | 0 0 0 * * 0 * |
 | @daily | Run once a day at midnight | 0 0 0 * * * * |
 | @hourly | Run once an hour at the beginning of the hour | 0 0 * * * * * |
 | @minutely | Run once a minute at the beginning of the minute | 0 * * * * * * |
