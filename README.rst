@@ -144,16 +144,16 @@ Keywords
 +-----------------------+-----------------------+-----------------------+
 | Entry                 | Description           | Equivalent To         |
 +=======================+=======================+=======================+
-| @yearly/@annually     | Run once a year at    | 0 0 0 0 1 1 \*        |
+| @yearly/@annually     | Run once a year at    | 0 0 0 1 1 \* \*       |
 |                       | midnight in the       |                       |
 |                       | morning of January 1  |                       |
 +-----------------------+-----------------------+-----------------------+
-| @monthly              | Run once a month at   | 0 0 0 0 1 \* \*       |
+| @monthly              | Run once a month at   | 0 0 0 1 \* \* \*      |
 |                       | midnight in the       |                       |
 |                       | morning of the first  |                       |
 |                       | of the month          |                       |
 +-----------------------+-----------------------+-----------------------+
-| @weekly               | Run once a week at    | 0 0 0 0 \* 0 \*       |
+| @weekly               | Run once a week at    | 0 0 0 \* \* 0 \*      |
 |                       | midnight in the       |                       |
 |                       | morning of Sunday     |                       |
 +-----------------------+-----------------------+-----------------------+

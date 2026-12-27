@@ -6,6 +6,8 @@
 """
 from __future__ import unicode_literals
 
+from datetime import datetime
+
 import pytest
 
 from crython import compat, expression, field
@@ -133,6 +135,22 @@ def test_cron_expression_new_handles_reserved_keywords(reserved_keywords):
     keyword, value = reserved_keywords
     expr = expression.CronExpression.new(keyword)
     assert compat.str(expr) == expression.RESERVED_KEYWORDS[keyword]
+
+
+@pytest.mark.parametrize('keyword, matching, other', [
+    ('@weekly', datetime(2020, 1, 26), datetime(2020, 1, 27)),
+    ('@monthly', datetime(2020, 2, 1), datetime(2020, 2, 2)),
+    ('@yearly', datetime(2021, 1, 1), datetime(2021, 2, 1)),
+    ('@annually', datetime(2022, 1, 1), datetime(2022, 1, 2)),
+])
+def test_calendar_keywords_match_at_midnight(keyword, matching, other):
+    """
+    Check actual calendar dates independently of the reserved keyword table.
+    """
+    expr = expression.CronExpression.new(keyword)
+    assert expr.matches(matching)
+    assert not expr.matches(other)
+    assert not expr.matches(matching.replace(second=1))
 
 
 def test_cron_expression_from_str_uses_given_reboot_sentinel():
