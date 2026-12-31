@@ -6,6 +6,8 @@
 """
 from __future__ import unicode_literals
 
+from datetime import datetime
+
 import pytest
 
 from crython import compat, expression, field
@@ -152,3 +154,23 @@ def test_cron_expression_from_kwargs_raises_on_oob_value(invalid_expression_kwar
     """
     with pytest.raises(ValueError):
         expression.CronExpression.from_kwargs(**invalid_expression_kwargs)
+
+
+@pytest.mark.parametrize('name,dt,wrong_dt', [
+    ('sun', datetime(2021, 8, 22, 10, 0, 0), datetime(2021, 8, 23, 10, 0, 0)),
+    ('mon', datetime(2021, 8, 23, 10, 0, 0), datetime(2021, 8, 24, 10, 0, 0)),
+    ('tue', datetime(2021, 8, 24, 10, 0, 0), datetime(2021, 8, 25, 10, 0, 0)),
+    ('wed', datetime(2021, 8, 25, 10, 0, 0), datetime(2021, 8, 26, 10, 0, 0)),
+    ('thu', datetime(2021, 8, 26, 10, 0, 0), datetime(2021, 8, 27, 10, 0, 0)),
+    ('fri', datetime(2021, 8, 27, 10, 0, 0), datetime(2021, 8, 28, 10, 0, 0)),
+    ('sat', datetime(2021, 8, 28, 10, 0, 0), datetime(2021, 8, 22, 10, 0, 0)),
+    ('friday', datetime(2021, 8, 27, 10, 0, 0), datetime(2021, 8, 26, 10, 0, 0)),
+    ('sunday', datetime(2021, 8, 22, 10, 0, 0), datetime(2021, 8, 28, 10, 0, 0)),
+])
+def test_cron_expression_matches_weekday_names(name, dt, wrong_dt):
+    """
+    Assert that weekday names and abbreviations align with cron numbering (0=Sunday..6=Saturday).
+    """
+    expr = expression.CronExpression.new('0 0 10 * * {0} *'.format(name))
+    assert expr.matches(dt) is True
+    assert expr.matches(wrong_dt) is False
