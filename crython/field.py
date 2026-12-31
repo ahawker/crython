@@ -18,10 +18,10 @@ __all__ = ['CronField', 'second', 'minute', 'hour', 'day', 'month', 'weekday', '
 
 
 #: Full day of week names e.g 'Monday', 'Tuesday', 'Wednesday'.
-DAY_NAMES = dict((v.lower(), k) for k, v in enumerate(calendar.day_name))
+DAY_NAMES = dict((v.lower(), (k + 1) % 7) for k, v in enumerate(calendar.day_name))
 
 #: Abbreviated day of week names e.g. 'Mon', 'Tue', 'Wed'.
-DAY_ABBRS = dict((v.lower(), k) for k, v in enumerate(calendar.day_abbr))
+DAY_ABBRS = dict((v.lower(), (k + 1) % 7) for k, v in enumerate(calendar.day_abbr))
 
 #: Full month names e.g. 'January', 'February', 'March'.
 MONTH_NAMES = dict((v.lower(), k) for k, v in enumerate(calendar.month_name))
